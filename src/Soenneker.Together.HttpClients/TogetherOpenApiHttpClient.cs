@@ -11,7 +11,6 @@ using Soenneker.Utils.HttpClientCache.Abstract;
 
 namespace Soenneker.Together.HttpClients;
 
-/// <inheritdoc cref="ITogetherOpenApiHttpClient" />
 public sealed class TogetherOpenApiHttpClient : ITogetherOpenApiHttpClient
 {
     private readonly IHttpClientCache _httpClientCache;
@@ -47,9 +46,6 @@ public sealed class TogetherOpenApiHttpClient : ITogetherOpenApiHttpClient
         }, cancellationToken);
     }
 
-    /// <summary>
-    /// Releases resources used by the current instance.
-    /// </summary>
     private static string CreateCacheKey()
     {
         Span<byte> bytes = stackalloc byte[16];
@@ -62,10 +58,6 @@ public sealed class TogetherOpenApiHttpClient : ITogetherOpenApiHttpClient
         _httpClientCache.RemoveSync(_cacheKey);
     }
 
-    /// <summary>
-    /// Asynchronously releases resources used by the current instance.
-    /// </summary>
-    /// <returns>A task that represents the asynchronous operation.</returns>
     public ValueTask DisposeAsync()
     {
         return _httpClientCache.Remove(_cacheKey);
